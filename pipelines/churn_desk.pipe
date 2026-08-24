@@ -1,0 +1,9 @@
+{
+  "components": [
+    { "id": "in", "provider": "webhook", "config": {} },
+    { "id": "analyzer", "provider": "llm_openai", "config": { "system_prompt": "Analyze churn risk." } },
+    { "id": "action", "provider": "llm_openai", "config": { "system_prompt": "Draft playbook." } },
+    { "id": "supervisor", "provider": "llm_openai", "config": { "system_prompt": "Review and gate." }, "input": [{ "lane": "text", "from": "in" }], "control": [{ "invoke": "analyzer" }, { "invoke": "action" }] },
+    { "id": "out", "provider": "response", "config": { "laneName": "text" }, "input": [{ "lane": "text", "from": "supervisor" }] }
+  ]
+}
